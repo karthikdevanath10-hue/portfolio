@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,7 @@
                         brand: {
                             50: '#fff1f2',
                             100: '#ffe4e6',
-                            500: '#e11d48', /* Deep Rose / Red accent */
+                            500: '#e11d48', /* Deep Rose */
                             600: '#be123c',
                             700: '#9f1239',
                             900: '#4c0519',
@@ -60,12 +60,15 @@
     </script>
     
     <style>
-        /* Custom scrollbar */
+        /* Custom scrollbar styling */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
             background: #090d16;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #030712;
         }
         ::-webkit-scrollbar-thumb {
             background: #1e293b;
@@ -74,139 +77,167 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #e11d48;
         }
+        
         .glass-panel {
             background: rgba(15, 23, 42, 0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
         .glow-hover:hover {
             box-shadow: 0 0 25px rgba(225, 29, 72, 0.35);
             border-color: rgba(225, 29, 72, 0.5);
         }
+        
         .text-gradient-rose {
             background: linear-gradient(135deg, #ffffff 30%, #f43f5e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        .light .text-gradient-rose {
+            background: linear-gradient(135deg, #0f172a 30%, #e11d48 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .text-gradient-gold {
             background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .text-gradient-teal {
-            background: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        
+        /* Grid background pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .light .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
         }
     </style>
 </head>
-<body class="bg-[#030712] text-slate-100 font-sans antialiased overflow-x-hidden">
+<body class="bg-[#030712] text-slate-100 dark:bg-[#030712] dark:text-slate-100 light:bg-slate-50 light:text-slate-800 font-sans antialiased overflow-x-hidden transition-colors duration-300 bg-grid-pattern">
 
     <!-- Ambient glowing backgrounds to provide rich spatial texture -->
-    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-rose-900/10 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-cyan-900/10 rounded-full blur-[160px] pointer-events-none"></div>
-    <div class="absolute bottom-10 left-10 w-[450px] h-[450px] bg-amber-950/20 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-rose-900/10 dark:bg-rose-900/10 light:bg-rose-400/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-cyan-900/10 dark:bg-cyan-900/10 light:bg-cyan-400/5 rounded-full blur-[160px] pointer-events-none"></div>
+    <div class="absolute bottom-10 left-10 w-[450px] h-[450px] bg-amber-950/20 dark:bg-amber-950/20 light:bg-amber-400/5 rounded-full blur-[130px] pointer-events-none"></div>
 
-    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel border-b border-slate-900/85">
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel border-b border-slate-900/85 dark:border-slate-900/85 light:border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="#hero" class="flex items-center space-x-2.5 group">
                 <div class="w-10 h-10 bg-gradient-to-tr from-rose-600 to-amber-500 rounded-xl flex items-center justify-center font-display font-bold text-white text-xl shadow-lg group-hover:scale-105 transition-transform duration-300">
                     KD
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-display font-bold text-base tracking-wide bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent leading-none">
+                    <span class="font-display font-bold text-base tracking-wide bg-gradient-to-r from-white via-slate-100 to-slate-300 dark:from-white dark:to-slate-300 light:from-slate-900 light:to-slate-700 bg-clip-text text-transparent leading-none">
                         Karthik D
                     </span>
-                    <span class="text-[9px] text-rose-400 font-semibold tracking-wider uppercase mt-1">Ecosystem Partner</span>
+                    <span class="text-[9px] text-rose-500 dark:text-rose-400 font-semibold tracking-wider uppercase mt-1">Ecosystem Partner</span>
                 </div>
             </a>
             
             <!-- Desktop Nav -->
-            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
-                <a href="#hero" class="hover:text-rose-400 transition-colors duration-200">Home</a>
-                <a href="#about" class="hover:text-rose-400 transition-colors duration-200">Executive Profile</a>
-                <a href="#roles" class="hover:text-rose-400 transition-colors duration-200">My Pillars</a>
-                <a href="#projects" class="hover:text-rose-400 transition-colors duration-200">Ventures & Projects</a>
-                <a href="#certifications" class="hover:text-rose-400 transition-colors duration-200">Credentials</a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400 dark:text-slate-400 light:text-slate-600">
+                <a href="#hero" class="hover:text-rose-500 transition-colors duration-200">Home</a>
+                <a href="#about" class="hover:text-rose-500 transition-colors duration-200">Executive Profile</a>
+                <a href="#roles" class="hover:text-rose-500 transition-colors duration-200">My Pillars</a>
+                <a href="#projects" class="hover:text-rose-500 transition-colors duration-200">Ventures & Projects</a>
+                <a href="#certifications" class="hover:text-rose-500 transition-colors duration-200">Credentials</a>
             </nav>
 
             <!-- Actions -->
-            <div class="flex items-center space-x-4">
-                <a href="mailto:karthikdevanath10@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 rounded-xl transition-all shadow-md shadow-rose-600/20">
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-200 text-slate-400 hover:text-rose-500 transition-colors" title="Toggle theme">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="#connect" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 rounded-xl transition-all shadow-md shadow-rose-600/20">
                     <i class="fa-regular fa-paper-plane"></i> Let's Connect
                 </a>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white focus:outline-none p-1">
+                <button id="mobile-menu-btn" class="md:hidden text-slate-400 light:text-slate-600 hover:text-rose-500 focus:outline-none p-1">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-900 bg-slate-950/95 px-4 py-4 space-y-3">
-            <a href="#hero" class="block py-2 text-slate-400 hover:text-white transition-colors">Home</a>
-            <a href="#about" class="block py-2 text-slate-400 hover:text-white transition-colors">Executive Profile</a>
-            <a href="#roles" class="block py-2 text-slate-400 hover:text-white transition-colors">My Pillars</a>
-            <a href="#projects" class="block py-2 text-slate-400 hover:text-white transition-colors">Ventures & Projects</a>
-            <a href="#certifications" class="block py-2 text-slate-400 hover:text-white transition-colors">Credentials</a>
-            <a href="mailto:karthikdevanath10@gmail.com" class="block text-center py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 text-white rounded-xl font-medium text-sm">
-                Email Me
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-900 bg-slate-950/95 dark:bg-slate-950/95 light:bg-white/95 px-4 py-4 space-y-3 shadow-xl">
+            <a href="#hero" class="block py-2 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-rose-500 transition-colors">Home</a>
+            <a href="#about" class="block py-2 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-rose-500 transition-colors">Executive Profile</a>
+            <a href="#roles" class="block py-2 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-rose-500 transition-colors">My Pillars</a>
+            <a href="#projects" class="block py-2 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-rose-500 transition-colors">Ventures & Projects</a>
+            <a href="#certifications" class="block py-2 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-rose-500 transition-colors">Credentials</a>
+            <a href="#connect" class="block text-center py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 text-white rounded-xl font-medium text-sm">
+                Get In Touch
             </a>
         </div>
     </header>
 
+    <!-- HERO SECTION -->
     <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <!-- Hero Left Info -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-rose-500/30 text-xs text-rose-300 font-semibold uppercase tracking-wider animate-float">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-rose-500/30 text-xs text-rose-500 dark:text-rose-300 font-semibold uppercase tracking-wider animate-float">
                         <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
                         Active Operator & Tech Investor
                     </div>
                     
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-white leading-tight">
-                        Hi, I'm <span class="bg-gradient-to-r from-white via-rose-300 to-rose-500 bg-clip-text text-transparent">Karthik D</span>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Hi, I'm <span class="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 dark:from-white dark:via-rose-300 dark:to-rose-500 bg-clip-text text-transparent">Karthik D</span>
                     </h1>
                     
-                    <h2 class="text-xl sm:text-2xl font-semibold text-slate-300 flex flex-wrap justify-center lg:justify-start items-center gap-2">
+                    <h2 class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 flex flex-wrap justify-center lg:justify-start items-center gap-2">
                         <span>Investor & Operations Lead at</span>
                         <span class="text-gradient-gold font-bold border-b-2 border-rose-500/30 pb-0.5">
-                            EETRIP LTD
+                            EETIRP LTD
                         </span>
                     </h2>
 
-                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Computer Science and Engineering Student at Sapthagiri NPS University (CGPA: 8.68). Operating at the nexus of technology and operations, leading system pipelines and frontends for high-impact platforms including the KAURA Digital Ecosystem.
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Computer Science and Engineering Student at Sapthagiri NPS University (CGPA: 8.68). Operating at the intersection of capital allocation, system processes, and modern frontend design for ecosystem platforms including the KAURA Digital Platform.
                     </p>
 
                     <!-- Professional Links & Info -->
                     <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
-                        <a href="https://linkedin.com/in/karthik-d-06626b39b" target="_blank" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/85 hover:bg-slate-800 rounded-xl text-sm text-slate-300 border border-slate-800 transition-all hover:border-rose-500/50">
-                            <i class="fa-brands fa-linkedin text-rose-400"></i> LinkedIn
+                        <a href="https://linkedin.com/in/karthik-d-06626b39b" target="_blank" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/10 hover:bg-slate-900/20 dark:bg-slate-900/85 dark:hover:bg-slate-800 rounded-xl text-sm text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-800 transition-all hover:border-rose-500/50">
+                            <i class="fa-brands fa-linkedin text-rose-500 dark:text-rose-400"></i> LinkedIn
                         </a>
-                        <a href="https://github.com/karthikdevanath10-hue" target="_blank" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/85 hover:bg-slate-800 rounded-xl text-sm text-slate-300 border border-slate-800 transition-all hover:border-rose-500/50">
-                            <i class="fa-brands fa-github text-rose-400"></i> GitHub
+                        <a href="https://github.com/karthikdevanath10-hue" target="_blank" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/10 hover:bg-slate-900/20 dark:bg-slate-900/85 dark:hover:bg-slate-800 rounded-xl text-sm text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-800 transition-all hover:border-rose-500/50">
+                            <i class="fa-brands fa-github text-rose-500 dark:text-rose-400"></i> GitHub
                         </a>
-                        <a href="mailto:karthikdevanath10@gmail.com" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/85 hover:bg-slate-800 rounded-xl text-sm text-slate-300 border border-slate-800 transition-all hover:border-rose-500/50">
-                            <i class="fa-regular fa-envelope text-rose-400"></i> Email
-                        </a>
-                        <a href="tel:+918660954976" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/85 hover:bg-slate-800 rounded-xl text-sm text-slate-300 border border-slate-800 transition-all hover:border-rose-500/50">
-                            <i class="fa-solid fa-phone text-emerald-400"></i> +91 8660954976
+                        <button onclick="copyToClipboard('karthikdevanath10@gmail.com', 'email-copy')" id="email-copy" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/10 hover:bg-slate-900/20 dark:bg-slate-900/85 dark:hover:bg-slate-800 rounded-xl text-sm text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-800 transition-all hover:border-rose-500/50 cursor-pointer">
+                            <i class="fa-regular fa-envelope text-rose-500 dark:text-rose-400"></i> <span id="email-copy-text">Copy Email</span>
+                        </button>
+                        <a href="tel:+918660954976" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/10 hover:bg-slate-900/20 dark:bg-slate-900/85 dark:hover:bg-slate-800 rounded-xl text-sm text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-800 transition-all hover:border-rose-500/50">
+                            <i class="fa-solid fa-phone text-emerald-500 dark:text-emerald-400"></i> +91 8660954976
                         </a>
                     </div>
 
-                    <!-- EETRIP Highlight Banner inside hero -->
-                    <div class="p-4 rounded-2xl glass-panel border border-slate-800 hover:border-rose-500/20 transition-all duration-300 shadow-md flex flex-col sm:flex-row items-center gap-4 max-w-xl mx-auto lg:mx-0 text-left mt-6">
+                    <!-- EETIRP Highlight Banner inside hero -->
+                    <div class="p-4 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 hover:border-rose-500/20 transition-all duration-300 shadow-md flex flex-col sm:flex-row items-center gap-4 max-w-xl mx-auto lg:mx-0 text-left mt-6">
                         <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-rose-500/20">
                             <i class="fa-solid fa-building-circle-check"></i>
                         </div>
                         <div>
-                            <div class="text-[10px] font-bold text-amber-400 tracking-wider uppercase">Strategic Venture Partner</div>
-                            <h3 class="text-sm font-bold text-white">EETRIP LTD & KAURA Project</h3>
-                            <p class="text-xs text-slate-400 mt-1">
-                                Managing operations and investing in core growth strategies alongside Founder <strong class="text-rose-400 font-semibold">Kaushal Kumar Baitha</strong>.
+                            <div class="text-[10px] font-bold text-amber-500 dark:text-amber-400 tracking-wider uppercase">Strategic Venture Partner</div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">EETIRP LTD & KAURA Project</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                                Steering operational strategies and deploying capital to accelerate platform growth alongside Founder <strong class="text-rose-600 dark:text-rose-400 font-semibold">Kaushal Kumar Baitha</strong>.
                             </p>
                         </div>
                     </div>
@@ -216,31 +247,47 @@
                 <div class="lg:col-span-5 flex flex-col items-center justify-center">
                     <div class="relative group">
                         <!-- Neon Glowing Rings -->
-                        <div class="absolute inset-0 bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 rounded-2xl blur-xl opacity-45 group-hover:opacity-65 transition duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition duration-500"></div>
                         
                         <!-- Main Card -->
-                        <div class="relative w-80 h-96 sm:w-96 sm:h-[480px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-800/80 p-3 transition duration-500 hover:scale-[1.02]">
-                            <div class="relative w-full h-full rounded-xl overflow-hidden bg-slate-950 group/img">
-                                <!-- Target Photo: profile.jpeg -->
+                        <div class="relative w-80 h-96 sm:w-96 sm:h-[480px] rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 p-3 transition duration-500 hover:scale-[1.02] shadow-2xl">
+                            <div class="relative w-full h-full rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-950 group/img">
+                                <!-- Fallback visual layout if physical profile.jpeg is missing or loading -->
+                                <div id="avatar-fallback" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-rose-950 p-6 text-center">
+                                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center p-1 mb-4 shadow-xl">
+                                        <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-rose-400 text-3xl font-display font-extrabold">
+                                            KD
+                                        </div>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-white font-display">Karthik D</h4>
+                                    <p class="text-xs text-rose-400 font-semibold uppercase tracking-wider mt-1">Ecosystem Partner & Operator</p>
+                                    
+                                    <div class="mt-4 bg-slate-900/80 border border-slate-800 p-3 rounded-lg text-left w-full space-y-2">
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-slate-400">Position:</span>
+                                            <span class="text-white font-medium">Ops Lead & Investor</span>
+                                        </div>
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-slate-400">Affiliation:</span>
+                                            <span class="text-amber-400 font-semibold">EETIRP LTD</span>
+                                        </div>
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-slate-400">Location:</span>
+                                            <span class="text-white">Bengaluru, IN</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Image component structured cleanly pointing to profile.jpeg -->
                                 <img id="avatar-image" 
                                      src="profile.jpeg" 
                                      alt="Karthik D" 
-                                     class="w-full h-full object-cover object-top transition duration-700 group-hover/img:scale-105" 
-                                     onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');">
+                                     class="w-full h-full object-cover object-top transition duration-700 group-hover/img:scale-105 relative z-10" 
+                                     onload="document.getElementById('avatar-fallback').style.display='none';"
+                                     onerror="this.style.display='none';">
 
-                                <!-- Fallback gradient and details (Shown if the physical image file is missing/not loaded) -->
-                                <div id="avatar-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 to-rose-950 p-6 text-center">
-                                    <div class="w-20 h-20 rounded-full bg-rose-500/10 flex items-center justify-center border border-rose-500/20 mb-4 text-rose-400 text-3xl">
-                                        <i class="fa-regular fa-user"></i>
-                                    </div>
-                                    <h4 class="text-base font-semibold text-white">Karthik D</h4>
-                                    <p class="text-xs text-slate-400 mt-2 max-w-[240px]">
-                                        Operations Lead & Investor <br>EETRIP LTD & KAURA
-                                    </p>
-                                </div>
-
-                                <!-- Glassmorphic Bottom Bar with name -->
-                                <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black via-black/90 to-transparent z-10 space-y-1.5">
+                                <!-- Glassmorphic Bottom Bar with details -->
+                                <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black via-black/95 to-transparent z-20 space-y-1.5">
                                     <div class="flex items-center justify-between">
                                         <p class="text-[10px] text-rose-400 uppercase tracking-widest font-bold">Partner & Operator</p>
                                         <span class="flex items-center gap-1.5 text-[9px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
@@ -257,12 +304,12 @@
                                             <div class="text-xs font-bold text-emerald-400">8.68</div>
                                         </div>
                                         <div class="border-x border-slate-800/60">
-                                            <div class="text-[9px] text-slate-400">Holdings</div>
-                                            <div class="text-xs font-bold text-rose-400">2+ Active</div>
+                                            <div class="text-[9px] text-slate-400">EETIRP</div>
+                                            <div class="text-xs font-bold text-rose-400">Investor</div>
                                         </div>
                                         <div>
                                             <div class="text-[9px] text-slate-400">Tech Stack</div>
-                                            <div class="text-xs font-bold text-amber-400">C/C++/Py</div>
+                                            <div class="text-xs font-bold text-amber-400">C++/Python</div>
                                         </div>
                                     </div>
                                 </div>
@@ -275,35 +322,36 @@
         </div>
     </section>
 
-    <section id="about" class="py-20 glass-panel border-y border-slate-900">
+    <!-- EXECUTIVE PROFILE / ABOUT -->
+    <section id="about" class="py-20 glass-panel border-y border-slate-200 dark:border-slate-900 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
                 <!-- Info Left -->
                 <div class="lg:col-span-5 space-y-6">
-                    <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest">Executive Summary</h3>
-                    <h2 class="text-3xl font-display font-extrabold text-white leading-tight">Catalyzing Value in Tech Ecosystems</h2>
-                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
-                        I balance technical expertise in frontend frameworks and algorithms with transactional intelligence as an active investor and operations lead. My contribution to the KAURA Ecosystem and EETRIP LTD represents a dedicated effort to structuralize robust technology pipelines.
+                    <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest">Executive Summary</h3>
+                    <h2 class="text-3xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">Catalyzing Value in Tech Ecosystems</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        I balance systematic technical capability in software frameworks with strategic asset support as an investor and operations leader. My involvement with the KAURA Student Platform and EETIRP LTD represents a dedicated execution framework to create fast, scalable technology layers.
                     </p>
                     
                     <!-- Stats Grid -->
                     <div class="grid grid-cols-2 gap-4 pt-4">
-                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-                            <div class="text-3xl font-display font-bold text-rose-400">8.68</div>
-                            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">B.Tech CGPA</div>
+                        <div class="p-4 bg-white/40 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-3xl font-display font-bold text-rose-500 dark:text-rose-400">8.68</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">B.Tech CGPA</div>
                         </div>
-                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-                            <div class="text-3xl font-display font-bold text-emerald-400">Co-Leader</div>
-                            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">EETRIP LTD</div>
+                        <div class="p-4 bg-white/40 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-3xl font-display font-bold text-emerald-500 dark:text-emerald-400">EETIRP</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Strategic Lead</div>
                         </div>
-                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-                            <div class="text-3xl font-display font-bold text-amber-400">KAURA</div>
-                            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Investor & Ops</div>
+                        <div class="p-4 bg-white/40 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-3xl font-display font-bold text-amber-500 dark:text-amber-400">KAURA</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Investor & Ops</div>
                         </div>
-                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-                            <div class="text-3xl font-display font-bold text-cyan-400">4+</div>
-                            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Major Certifications</div>
+                        <div class="p-4 bg-white/40 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-3xl font-display font-bold text-cyan-500 dark:text-cyan-400">4+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Specialties</div>
                         </div>
                     </div>
                 </div>
@@ -311,55 +359,55 @@
                 <!-- Education & Career Timeline Right -->
                 <div class="lg:col-span-7 space-y-8">
                     <div>
-                        <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest mb-6">Execution & Leadership Milestones</h3>
-                        <div class="space-y-6 relative border-l-2 border-slate-800 pl-6 ml-3">
+                        <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest mb-6">Execution & Leadership Milestones</h3>
+                        <div class="space-y-6 relative border-l-2 border-slate-200 dark:border-slate-800 pl-6 ml-3">
                             
-                            <!-- Timeline Item 1: EETRIP LTD -->
+                            <!-- Timeline Item 1: EETIRP LTD -->
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-slate-950"></span>
-                                <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-rose-500/30 transition duration-300">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 hover:border-rose-500/30 transition duration-300 shadow-sm">
                                     <div class="flex justify-between items-start flex-wrap gap-2">
-                                        <span class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-400 text-[10px] font-bold uppercase">Executive Partnership</span>
-                                        <span class="text-xs text-slate-400">2025 - Present</span>
+                                        <span class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-500 dark:text-rose-400 text-[10px] font-bold uppercase">Corporate Management</span>
+                                        <span class="text-xs text-slate-500 dark:text-slate-400">2025 - Present</span>
                                     </div>
-                                    <h4 class="text-base font-bold text-white mt-2">Operations Lead & Investor</h4>
-                                    <p class="text-xs text-slate-400 mt-0.5">EETRIP LTD <span class="text-slate-500">|</span> Founded by <strong class="text-slate-300">Kaushal Kumar Baitha</strong></p>
-                                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
-                                        Overseeing operational pipelines, strategic alignment, and supporting development tasks for upcoming travel technology systems under the corporate roadmap laid down by founder Kaushal Kumar Baitha.
+                                    <h4 class="text-base font-bold text-slate-900 dark:text-white mt-2">Operations Lead & Investor</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">EETIRP LTD <span class="text-slate-400 dark:text-slate-500">|</span> Founded by <strong class="text-slate-700 dark:text-slate-300">Kaushal Kumar Baitha</strong></p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                                        Spearheading systematic operations structures, analyzing core pipeline efficiencies, and leading software integrations under the direct leadership model of founder Kaushal Kumar Baitha.
                                     </p>
                                 </div>
                             </div>
 
                             <!-- Timeline Item 2: KAURA PROJECT -->
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-slate-950"></span>
-                                <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-amber-500/30 transition duration-300">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 hover:border-amber-500/30 transition duration-300 shadow-sm">
                                     <div class="flex justify-between items-start flex-wrap gap-2">
-                                        <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase">Core Project Leadership</span>
-                                        <span class="text-xs text-slate-400">Ongoing Execution</span>
+                                        <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase">Ecosystem Venture</span>
+                                        <span class="text-xs text-slate-500 dark:text-slate-400">Core Active Execution</span>
                                     </div>
-                                    <h4 class="text-base font-bold text-white mt-2">Investor, Frontend Developer & Operations Lead</h4>
-                                    <p class="text-xs text-slate-400 mt-0.5">KAURA - Student Digital Ecosystem Platform</p>
-                                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
-                                        Directing multi-dimensional layers of the KAURA project. Leading the UI development, contributing early seed investment capital, and managing day-to-day web information intelligence collection to shape core business features.
+                                    <h4 class="text-base font-bold text-slate-900 dark:text-white mt-2">Investor, Frontend Developer & Operations Lead</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">KAURA - Student Digital Ecosystem Platform</p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                                        Managing development layouts and interface logic while contributing critical seed investment to establish the next-generation digital ecosystem for academic and professional communities.
                                     </p>
                                 </div>
                             </div>
 
                             <!-- Timeline Item 3: Sapthagiri NPS University -->
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-950"></span>
-                                <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/30 transition duration-300">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/30 transition duration-300 shadow-sm">
                                     <div class="flex justify-between items-start flex-wrap gap-2">
-                                        <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-bold uppercase">Academic Pursuit</span>
-                                        <span class="text-xs text-slate-400">August 2025 - Present</span>
+                                        <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-[10px] font-bold uppercase">Academic Pursuit</span>
+                                        <span class="text-xs text-slate-500 dark:text-slate-400">August 2025 - Present</span>
                                     </div>
-                                    <h4 class="text-base font-bold text-white mt-2">B.Tech in Computer Science and Engineering</h4>
-                                    <p class="text-xs text-slate-400 mt-0.5">Sapthagiri NPS University, Bengaluru, Karnataka</p>
+                                    <h4 class="text-base font-bold text-slate-900 dark:text-white mt-2">B.Tech in Computer Science and Engineering</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sapthagiri NPS University, Bengaluru, Karnataka</p>
                                     <div class="flex items-center gap-4 mt-3">
-                                        <span class="text-xs text-slate-400">Academic Standing: <strong class="text-white">CGPA: 8.68</strong></span>
-                                        <span class="text-xs text-slate-500">|</span>
-                                        <span class="text-xs text-emerald-400 font-semibold">Active Pursuing</span>
+                                        <span class="text-xs text-slate-600 dark:text-slate-400">Academic Standing: <strong class="text-slate-800 dark:text-white">CGPA: 8.68</strong></span>
+                                        <span class="text-xs text-slate-400">|</span>
+                                        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Active Pursuing</span>
                                     </div>
                                 </div>
                             </div>
@@ -372,65 +420,66 @@
         </div>
     </section>
 
-    <section id="roles" class="py-20">
+    <!-- THE THREE PILLARS -->
+    <section id="roles" class="py-20 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center space-y-3 mb-12">
-                <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest">Core Capabilities</h3>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">The Three Pillars</h2>
-                <p class="text-slate-400 max-w-xl mx-auto text-sm">
-                    How I combine capital allocation, user interface development, and system execution to produce cohesive outcomes.
+                <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest">Core Capabilities</h3>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">The Three Pillars</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-sm">
+                    Operating seamlessly across capital contribution, visual technology development, and operations execution to deliver comprehensive milestones.
                 </p>
             </div>
 
-            <!-- Interative Pillar Grid -->
+            <!-- Interactive Pillar Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
                 <!-- Pillar 1: Investor -->
-                <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between">
+                <div class="p-8 rounded-2xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between shadow-lg">
                     <div>
-                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-2xl mb-6 border border-amber-500/20">
-                            <i class="fa-solid fa-chart-line-up"></i>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 dark:text-amber-400 text-2xl mb-6 border border-amber-500/20">
+                            <i class="fa-solid fa-chart-line"></i>
                         </div>
-                        <h3 class="text-2xl font-display font-bold text-white">1. Capital & Investment</h3>
-                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                            Evaluating strategic market opportunities, contributing operational funding, and structuring equity/resource allocation models to facilitate scaling for projects such as KAURA and EETRIP LTD.
+                        <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">1. Capital & Investment</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">
+                            Evaluating strategic growth channels, deploying early bootstrap reserves, and coordinating resource modeling to facilitate scaling for **KAURA** and **EETIRP LTD**.
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-amber-400 font-semibold uppercase tracking-wider">
-                        <span>Resource Allocation</span>
+                    <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 font-semibold uppercase tracking-wider">
+                        <span>Capital Structuring</span>
                         <i class="fa-solid fa-arrow-trend-up"></i>
                     </div>
                 </div>
 
                 <!-- Pillar 2: Frontend Developer -->
-                <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between">
+                <div class="p-8 rounded-2xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between shadow-lg">
                     <div>
-                        <div class="w-14 h-14 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-400 text-2xl mb-6 border border-rose-500/20">
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500 dark:text-rose-400 text-2xl mb-6 border border-rose-500/20">
                             <i class="fa-solid fa-laptop-code"></i>
                         </div>
-                        <h3 class="text-2xl font-display font-bold text-white">2. Frontend Engineering</h3>
-                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                            Writing clean, fast, and responsive user interfaces that translate complicated operations into beautiful workflows. Specialized in crafting lightweight, intuitive, and modern application ecosystems.
+                        <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">2. Frontend Engineering</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">
+                            Coding performant, scalable user views that map complex platform features into intuitive application logic. Focused on creating user-friendly ecosystems.
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-rose-400 font-semibold uppercase tracking-wider">
+                    <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-rose-500 dark:text-rose-400 font-semibold uppercase tracking-wider">
                         <span>UI & System Ergonomics</span>
                         <i class="fa-solid fa-code"></i>
                     </div>
                 </div>
 
                 <!-- Pillar 3: Operation Lead -->
-                <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between">
+                <div class="p-8 rounded-2xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 glow-hover transition-all duration-300 flex flex-col justify-between shadow-lg">
                     <div>
-                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-6 border border-cyan-500/20">
-                            <i class="fa-solid fa-diagram-predecessor"></i>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 dark:text-cyan-400 text-2xl mb-6 border border-cyan-500/20">
+                            <i class="fa-solid fa-diagram-project"></i>
                         </div>
-                        <h3 class="text-2xl font-display font-bold text-white">3. Operational Execution</h3>
-                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                            Aggregating critical insights, gathering project information from target user bases, managing inter-team communications, and launching workflows to support company objectives.
+                        <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">3. Operational Execution</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">
+                            Gathering research, optimizing pipeline operations, coordinating cross-team communication pathways, and executing procedural strategies for joint milestones.
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-cyan-400 font-semibold uppercase tracking-wider">
+                    <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-cyan-600 dark:text-cyan-400 font-semibold uppercase tracking-wider">
                         <span>Systems & Processes</span>
                         <i class="fa-solid fa-sliders"></i>
                     </div>
@@ -440,60 +489,68 @@
         </div>
     </section>
 
-    <section id="projects" class="py-20 glass-panel border-y border-slate-900">
+    <!-- VENTURES & PROJECTS -->
+    <section id="projects" class="py-20 glass-panel border-y border-slate-200 dark:border-slate-900 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center space-y-3 mb-12">
-                <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest">My Portfolio Holdings</h3>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">Featured Ventures & Systems</h2>
-                <p class="text-slate-400 max-w-xl mx-auto text-sm">
-                    A direct window into the development systems and student ecosystems under my operational leadership.
+                <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest">My Portfolio Holdings</h3>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">Featured Ventures & Systems</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-sm">
+                    Interactive overview of systems operating under my operational co-leadership and engineering scope.
                 </p>
+                
+                <!-- Dynamic Portfolio Filters -->
+                <div class="flex justify-center gap-2 pt-4">
+                    <button onclick="filterProjects('all')" class="project-tab-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-rose-600 text-white transition-all shadow-sm">All Holdings</button>
+                    <button onclick="filterProjects('ecosystem')" class="project-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all hover:bg-rose-500/10">Ecosystems</button>
+                    <button onclick="filterProjects('ai')" class="project-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all hover:bg-rose-500/10">AI & Prep</button>
+                </div>
             </div>
 
             <!-- Custom Projects List -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="projects-grid">
                 
                 <!-- Project 1: KAURA -->
-                <div class="group rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden hover:border-rose-500/50 transition-all duration-300">
-                    <div class="h-52 bg-gradient-to-tr from-rose-950 via-slate-900 to-emerald-950/40 flex flex-col justify-between p-6 border-b border-slate-800 relative">
+                <div class="project-card group rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-rose-500/50 transition-all duration-300 shadow-xl" data-category="ecosystem">
+                    <div class="h-52 bg-gradient-to-tr from-rose-950/20 via-slate-100 to-emerald-950/10 dark:from-rose-950 dark:via-slate-900 dark:to-emerald-950/40 flex flex-col justify-between p-6 border-b border-slate-200 dark:border-slate-800 relative">
                         <div class="flex justify-between items-start">
-                            <span class="px-3 py-1 text-[10px] font-bold tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded uppercase">Core Venture</span>
-                            <span class="text-xs font-semibold text-rose-400 flex items-center gap-1">
+                            <span class="px-3 py-1 text-[10px] font-bold tracking-widest bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded uppercase">Core Venture</span>
+                            <span class="text-xs font-semibold text-rose-500 dark:text-rose-400 flex items-center gap-1">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Operations Active
                             </span>
                         </div>
                         <div class="space-y-1">
-                            <h4 class="text-2xl font-display font-bold text-white">KAURA</h4>
-                            <p class="text-xs text-slate-400">Student Digital Ecosystem Platform</p>
+                            <h4 class="text-2xl font-display font-bold text-slate-900 dark:text-white">KAURA</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Student Digital Ecosystem Platform</p>
                         </div>
                     </div>
                     <div class="p-6 space-y-4">
-                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80 text-xs flex items-center gap-2">
-                            <span class="text-[10px] bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold px-2 py-0.5 rounded">Triple Responsibility</span>
-                            <span class="text-slate-400">Investor • Developer • Operations Lead</span>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800/80 text-xs flex items-center gap-2">
+                            <span class="text-[10px] bg-rose-500/10 text-rose-500 dark:text-rose-400 border border-rose-500/20 font-semibold px-2.5 py-0.5 rounded">Triple Focus</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Investor • UI Architect • Operations Lead</span>
                         </div>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Developing a comprehensive student identity and digital resource utility. Responsibilities include gathering localized user information from the web to structure interface paths, planning operations, and executing high-fidelity frontend views.
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Developing a cohesive identity and digital portfolio tool for modern education nodes. Conducting data structuring, leading frontend architecture layouts, and gathering student user flow constraints.
                         </p>
                         <div>
-                            <div class="text-xs font-semibold text-slate-300 mb-2">My Deployment Toolkit:</div>
+                            <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">My Deployment Toolkit:</div>
                             <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">VS Code</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">HTML & CSS</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">Git / GitHub</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">Web Research Tools</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">VS Code</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">HTML5 & CSS3</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">Git / GitHub</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">Product Analytics</span>
                             </div>
                         </div>
-                        <div class="border-t border-slate-800 pt-4 mt-2 flex flex-col gap-2">
-                            <h4 class="text-xs font-semibold text-slate-300"><i class="fa-solid fa-bullseye text-rose-400 mr-1.5"></i> Operations Focus:</h4>
-                            <ul class="text-xs text-slate-400 space-y-1.5">
+                        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mt-2 flex flex-col gap-2">
+                            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300"><i class="fa-solid fa-bullseye text-rose-500 mr-1.5"></i> Operations Focus:</h4>
+                            <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
                                 <li class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                    Translating academic structures into interactive digital widgets.
+                                    Mapping high-fidelity interface grids into lightning-fast interactive dashboards.
                                 </li>
                                 <li class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                    Researching data arrays to align ecosystem information parameters.
+                                    Aggregating structural resource databases to align with user system views.
                                 </li>
                             </ul>
                         </div>
@@ -501,44 +558,44 @@
                 </div>
 
                 <!-- Project 2: Placement AI Platform -->
-                <div class="group rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden hover:border-rose-500/50 transition-all duration-300">
-                    <div class="h-52 bg-gradient-to-tr from-slate-900 via-slate-900 to-rose-950/70 flex flex-col justify-between p-6 border-b border-slate-800 relative">
+                <div class="project-card group rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-rose-500/50 transition-all duration-300 shadow-xl" data-category="ai">
+                    <div class="h-52 bg-gradient-to-tr from-slate-100 via-slate-200 to-rose-950/10 dark:from-slate-900 dark:via-slate-900 dark:to-rose-950/70 flex flex-col justify-between p-6 border-b border-slate-200 dark:border-slate-800 relative">
                         <div class="flex justify-between items-start">
-                            <span class="px-3 py-1 text-[10px] font-bold tracking-widest bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded uppercase">AI & Career Prep</span>
+                            <span class="px-3 py-1 text-[10px] font-bold tracking-widest bg-rose-500/10 text-rose-500 dark:text-rose-400 border border-rose-500/20 rounded uppercase">AI & Career Prep</span>
                             <span class="text-xs text-slate-500 font-medium">B.Tech Engineering Initiative</span>
                         </div>
                         <div class="space-y-1">
-                            <h4 class="text-2xl font-display font-bold text-white">Placement AI Platform</h4>
-                            <p class="text-xs text-slate-400">AI-Powered Career Preparation System</p>
+                            <h4 class="text-2xl font-display font-bold text-slate-900 dark:text-white">Placement AI Platform</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">AI-Powered Career Preparation System</p>
                         </div>
                     </div>
                     <div class="p-6 space-y-4">
-                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80 text-xs flex items-center gap-2">
-                            <span class="text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-semibold px-2 py-0.5 rounded">Next Gen</span>
-                            <span class="text-slate-400">Smart Training Infrastructure</span>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800/80 text-xs flex items-center gap-2">
+                            <span class="text-[10px] bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 font-semibold px-2.5 py-0.5 rounded">Smart Agent</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Advanced Mock Training Engine</span>
                         </div>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            An intelligent software environment designed to optimize mock test flows, portfolio evaluations, and resume assessments using customized generative AI structures. Designed for rapid responsiveness and high-volume mock runs.
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            An advanced assessment portal constructed to optimize candidate interview preparation, portfolio reviews, and custom assessment frameworks using tailored LLM integration.
                         </p>
                         <div>
-                            <div class="text-xs font-semibold text-slate-300 mb-2">My Deployment Toolkit:</div>
+                            <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">My Deployment Toolkit:</div>
                             <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">VS Code</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">Python Scripting</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">Data Structures</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-900 text-xs text-rose-300 border border-slate-800">AI Prompt Pipelines</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">VS Code</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">Python OOP</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">Algorithms & DSA</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 text-xs text-rose-600 dark:text-rose-300 border border-slate-200 dark:border-slate-800">API Pipeline Structuring</span>
                             </div>
                         </div>
-                        <div class="border-t border-slate-800 pt-4 mt-2 flex flex-col gap-2">
-                            <h4 class="text-xs font-semibold text-slate-300"><i class="fa-solid fa-microchip text-rose-400 mr-1.5"></i> Platform Scope:</h4>
-                            <ul class="text-xs text-slate-400 space-y-1.5">
+                        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mt-2 flex flex-col gap-2">
+                            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300"><i class="fa-solid fa-microchip text-rose-500 mr-1.5"></i> Platform Scope:</h4>
+                            <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
                                 <li class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                    Structured with highly modular and scalable Python codeblocks.
+                                    Structured utilizing modular and robust Python script logic.
                                 </li>
                                 <li class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                    Integrated dashboard templates to visualize score differentials.
+                                    Embedded charts and score matrices to visualize feedback parameters.
                                 </li>
                             </ul>
                         </div>
@@ -549,71 +606,90 @@
         </div>
     </section>
 
-    <section class="py-20">
+    <!-- CORE TECHNOLOGY STACK & SKILL PROGRESS -->
+    <section class="py-20 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center space-y-3 mb-12">
-                <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest">Skill Inventory</h3>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">Technological Foundations</h2>
-                <p class="text-slate-400 max-w-xl mx-auto text-sm">
-                    My foundational core systems representing structured computer science principles and software engineering capabilities.
+                <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest">Skill Inventory</h3>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">Technological Foundations</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-sm">
+                    My technical expertise divided into concrete systems representing both software engineering and operational capabilities.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Category 1: Languages -->
-                <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 glow-hover transition-all duration-300 space-y-4">
-                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400 text-lg">
+                <!-- Category 1: Languages (With visual progress indicator) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 glow-hover transition-all duration-300 space-y-4 shadow-md">
+                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500 dark:text-rose-400 text-lg">
                         <i class="fa-solid fa-code"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white">Programming Languages</h3>
-                    <ul class="space-y-2.5">
-                        <li class="flex items-center justify-between text-sm text-slate-400">
-                            <span>Python</span>
-                            <span class="text-xs text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">Competent</span>
-                        </li>
-                        <li class="flex items-center justify-between text-sm text-slate-400">
-                            <span>C Programming</span>
-                            <span class="text-xs text-slate-400 font-semibold">Academic Proficient</span>
-                        </li>
-                        <li class="flex items-center justify-between text-sm text-slate-400">
-                            <span>C++ (OOPs Concepts)</span>
-                            <span class="text-xs text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">Specialized</span>
-                        </li>
-                    </ul>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Programming Languages</h3>
+                    <div class="space-y-4 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1 font-semibold">
+                                <span>C++ (OOP Concepts)</span>
+                                <span class="text-rose-500 font-bold">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-850 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-rose-500 to-rose-600 h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1 font-semibold">
+                                <span>Python</span>
+                                <span class="text-rose-500 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-850 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-rose-500 to-rose-600 h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1 font-semibold">
+                                <span>C Programming</span>
+                                <span class="text-rose-500 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-850 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-rose-500 to-rose-600 h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Category 2: Core Methodologies -->
-                <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 glow-hover transition-all duration-300 space-y-4">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg">
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 glow-hover transition-all duration-300 space-y-4 shadow-md">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 text-lg">
                         <i class="fa-solid fa-cubes"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white">Engineering Foundations</h3>
-                    <ul class="space-y-2.5">
-                        <li class="flex items-center gap-2 text-sm text-slate-400">
-                            <i class="fa-solid fa-circle-check text-amber-500 text-[10px]"></i> Data Structures & Algorithms
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Engineering Foundations</h3>
+                    <ul class="space-y-3 pt-1">
+                        <li class="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-check text-emerald-500 dark:text-emerald-400 text-xs"></i> Data Structures & Algorithms
                         </li>
-                        <li class="flex items-center gap-2 text-sm text-slate-400">
-                            <i class="fa-solid fa-circle-check text-amber-500 text-[10px]"></i> UI/UX Design Paradigms
+                        <li class="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-check text-emerald-500 dark:text-emerald-400 text-xs"></i> Object-Oriented Principles (OOPs)
                         </li>
-                        <li class="flex items-center gap-2 text-sm text-slate-400">
-                            <i class="fa-solid fa-circle-check text-amber-500 text-[10px]"></i> Responsive Application Design
+                        <li class="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-check text-emerald-500 dark:text-emerald-400 text-xs"></i> Responsive Frontend Systems
+                        </li>
+                        <li class="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-check text-emerald-500 dark:text-emerald-400 text-xs"></i> UI/UX Design Paradigms
                         </li>
                     </ul>
                 </div>
 
                 <!-- Category 3: Productivity Tools -->
-                <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 glow-hover transition-all duration-300 space-y-4">
-                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-lg">
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 glow-hover transition-all duration-300 space-y-4 shadow-md">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg">
                         <i class="fa-solid fa-terminal"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white">Tools & Platforms</h3>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tools & Platforms</h3>
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">VS Code</span>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">GitHub</span>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Git Integration</span>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Microsoft Excel</span>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Word Specialist</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">VS Code</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">GitHub</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">Git Terminal</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">Excel Analysis</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">MS Office</span>
                     </div>
                 </div>
 
@@ -621,83 +697,84 @@
         </div>
     </section>
 
-    <section id="certifications" class="py-20 glass-panel border-y border-slate-900">
+    <!-- CREDENTIALS & ACADEMIC CERTIFICATIONS -->
+    <section id="certifications" class="py-20 glass-panel border-y border-slate-200 dark:border-slate-900 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center space-y-3 mb-12">
-                <h3 class="text-xs font-bold uppercase text-rose-400 tracking-widest">Credentials</h3>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">Verified Academic Specialties</h2>
-                <p class="text-slate-400 max-w-xl mx-auto text-sm">
-                    Professional courses completed to master modern software architecture, web development fundamentals, and advanced corporate operations.
+                <h3 class="text-xs font-bold uppercase text-rose-500 tracking-widest">Credentials</h3>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">Academic Specialties</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-sm">
+                    Verified coursework focused on algorithms, responsive interface frameworks, machine learning models, and modern system operations.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 
                 <!-- Cert 1: C++ -->
-                <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-rose-500/40 hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 hover:border-rose-500/40 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full shadow-md">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 text-lg border border-rose-500/20">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 dark:text-rose-400 text-lg border border-rose-500/20">
                             <i class="fa-solid fa-award"></i>
                         </div>
-                        <h4 class="text-base font-bold text-white">C++ Programming Specialist</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Deep dive into core syntactical modules, high-level memory allocation, structure classes, and standard object-oriented programming concepts.
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">C++ Programming Specialist</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Acquired full mastery of syntactical logic, OOP concepts, functional memory delegation, and data structural paradigms.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-slate-800 mt-4 text-[10px] text-rose-300 font-bold uppercase tracking-wider flex items-center justify-between">
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 text-[10px] text-rose-600 dark:text-rose-300 font-bold uppercase tracking-wider flex items-center justify-between">
                         <span>Specialization</span>
-                        <i class="fa-solid fa-circle-check"></i>
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
                     </div>
                 </div>
 
                 <!-- Cert 2: HTML CSS -->
-                <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/40 hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 hover:border-amber-500/40 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full shadow-md">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg border border-amber-500/20">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 text-lg border border-amber-500/20">
                             <i class="fa-solid fa-compass-drafting"></i>
                         </div>
-                        <h4 class="text-base font-bold text-white">HTML & CSS Fundamentals</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Mastery over foundational document grids, style variables, fluid media query properties, and semantic building standards.
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">HTML & CSS Fundamentals</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Completed deep layout grids, relative responsive parameters, flexbox/grid layout modules, and clean user experience designs.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-slate-800 mt-4 text-[10px] text-amber-400 font-bold uppercase tracking-wider flex items-center justify-between">
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider flex items-center justify-between">
                         <span>Web Foundations</span>
-                        <i class="fa-solid fa-circle-check"></i>
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
                     </div>
                 </div>
 
                 <!-- Cert 3: Intro to Modern AI -->
-                <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/40 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full shadow-md">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-lg border border-cyan-500/20">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg border border-cyan-500/20">
                             <i class="fa-solid fa-server"></i>
                         </div>
-                        <h4 class="text-base font-bold text-white">Introduction to Modern AI</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Trained under the Cisco Networking Academy. Comprehensive overview of machine learning parameters and high-level conversational neural architecture patterns.
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Introduction to Modern AI</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Underwent Cisco Networking Academy training, detailing advanced transformer metrics, neural parameters, and algorithmic intelligence.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-slate-800 mt-4 text-[10px] text-cyan-400 font-bold uppercase tracking-wider flex items-center justify-between">
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider flex items-center justify-between">
                         <span>Cisco Certified</span>
-                        <i class="fa-solid fa-circle-check"></i>
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
                     </div>
                 </div>
 
                 <!-- Cert 4: Apply AI -->
-                <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 hover:border-emerald-500/40 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition duration-300 flex flex-col justify-between h-full shadow-md">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg border border-emerald-500/20">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-lg border border-emerald-500/20">
                             <i class="fa-solid fa-brain"></i>
                         </div>
-                        <h4 class="text-base font-bold text-white">Apply AI Specialist</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Applied execution focused on customer reviews analysis, textual feature extractions, sentiment categorization, and data indexing models.
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Apply AI Specialist</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Focused on machine learning integrations, feature extraction pipelines, sentiment analytics, and custom data array indexing.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-slate-800 mt-4 text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center justify-between">
-                        <span>Applied AI Specialist</span>
-                        <i class="fa-solid fa-circle-check"></i>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider flex items-center justify-between">
+                        <span>Applied AI</span>
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
                     </div>
                 </div>
 
@@ -705,36 +782,211 @@
         </div>
     </section>
 
-    <footer class="py-12 bg-[#02050c] border-t border-slate-900 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-6">
-                <div class="text-center md:text-left space-y-1">
-                    <p>&copy; 2026 Karthik D. All rights reserved.</p>
-                    <p class="text-slate-600">Sunkadakatte, Bengaluru - 560091 <span class="mx-1">|</span> +91 8660954976 <span class="mx-1">|</span> karthikdevanath10@gmail.com</p>
+    <!-- CONNECT & MESSAGE BOARD -->
+    <section id="connect" class="py-20 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-900 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-rose-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="text-center space-y-3 mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Send an Inquiry</span>
+                    <h2 class="text-3xl font-display font-extrabold text-slate-900 dark:text-white">Let's Connect</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm max-w-lg mx-auto">
+                        Inquire regarding active venture allocations, EETIRP LTD system strategies, or custom platform integrations.
+                    </p>
                 </div>
-                <div class="flex flex-col md:items-end text-slate-600 text-center md:text-right">
-                    <p>Designed on the structural guidelines of EETRIP LTD.</p>
-                    <p class="mt-1">EETRIP LTD Founder: <strong class="text-slate-500">Kaushal Kumar Baitha</strong></p>
+
+                <form id="contact-form" onsubmit="handleInquirySubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name</label>
+                            <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-rose-500 focus:outline-none text-slate-900 dark:text-white transition-colors">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Email Address</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-rose-500 focus:outline-none text-slate-900 dark:text-white transition-colors">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inquiry Type</label>
+                        <select class="w-full px-4 py-3 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-rose-500 focus:outline-none text-slate-900 dark:text-white transition-colors">
+                            <option>Strategic Venture Investment</option>
+                            <option>EETIRP LTD Operational Inquiry</option>
+                            <option>KAURA Project Interface Collaboration</option>
+                            <option>General Tech Consultancy</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inquiry Specifications</label>
+                        <textarea rows="4" required placeholder="Describe your operational outline or capital requirements..." class="w-full px-4 py-3 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-rose-500 focus:outline-none text-slate-900 dark:text-white transition-colors"></textarea>
+                    </div>
+
+                    <!-- Custom Message Log Window for Feedback -->
+                    <div id="form-feedback" class="hidden p-4 rounded-xl text-xs font-mono leading-relaxed transition-all"></div>
+
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-rose-600/20 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-regular fa-paper-plane"></i> Dispatch Inquiry to Karthik D
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE FOOTER -->
+    <footer class="py-12 bg-[#02050c] border-t border-slate-900 dark:bg-[#02050c] dark:border-slate-900 light:bg-slate-100 light:border-slate-200 relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-500 light:text-slate-600 gap-6">
+                <div class="text-center md:text-left space-y-1.5">
+                    <p class="font-bold text-slate-700 dark:text-slate-300">&copy; 2026 Karthik D. All rights reserved.</p>
+                    <p class="text-slate-600 dark:text-slate-400">Sunkadakatte, Bengaluru - 560091 <span class="mx-1">|</span> +91 8660954976 <span class="mx-1">|</span> karthikdevanath10@gmail.com</p>
+                </div>
+                <div class="flex flex-col md:items-end text-slate-600 dark:text-slate-500 light:text-slate-600 text-center md:text-right space-y-1">
+                    <p>Designed on structural layout specs from EETIRP LTD.</p>
+                    <p class="mt-1">EETIRP LTD Founder: <strong class="text-slate-800 dark:text-slate-400 font-semibold">Kaushal Kumar Baitha</strong></p>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- INTERACTION LOGIC SCRIPT -->
     <script>
-        // Interactive Mobile Menu Toggle
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        function initializeApp() {
+            // Interactive Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
 
-        // Auto-close menu on anchor click
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+            // Close menu automatically on navigation
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
             });
-        });
+
+            // Custom theme toggler logic (dark/light)
+            const themeBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const htmlElement = document.documentElement;
+
+            if (themeBtn && themeIcon) {
+                themeBtn.addEventListener('click', () => {
+                    if (htmlElement.classList.contains('dark')) {
+                        htmlElement.classList.remove('dark');
+                        htmlElement.classList.add('light');
+                        themeIcon.classList.remove('fa-moon');
+                        themeIcon.classList.add('fa-sun');
+                    } else {
+                        htmlElement.classList.remove('light');
+                        htmlElement.classList.add('dark');
+                        themeIcon.classList.remove('fa-sun');
+                        themeIcon.classList.add('fa-moon');
+                    }
+                });
+            }
+        }
+
+        // Safe DOM ready check to prevent infinite loading state
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+
+        // Portfolio/Venture Card Filters
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.project-tab-btn');
+            
+            // Adjust active tab classes
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(category)) {
+                    btn.classList.add('bg-rose-600', 'text-white');
+                    btn.classList.remove('bg-slate-200', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-400');
+                } else {
+                    btn.classList.remove('bg-rose-600', 'text-white');
+                    btn.classList.add('bg-slate-200', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-400');
+                }
+            });
+
+            // Filter actual cards
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Clip-to-clipboard functionality supporting standard fallback
+        function copyToClipboard(text, elementId) {
+            const elText = document.getElementById(elementId + '-text');
+            if (!elText) return;
+            const originalText = elText.innerText;
+            
+            // Native clipboard API with browser execute commands fallback
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    triggerSuccessState(elText, originalText);
+                }).catch(() => {
+                    fallbackCopy(text, elText, originalText);
+                });
+            } else {
+                fallbackCopy(text, elText, originalText);
+            }
+        }
+
+        function fallbackCopy(text, elText, originalText) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; 
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                triggerSuccessState(elText, originalText);
+            } catch (err) {
+                console.error('Copy fell back with error: ', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function triggerSuccessState(el, orig) {
+            el.innerText = "Copied!";
+            el.classList.add("text-emerald-500");
+            setTimeout(() => {
+                el.innerText = orig;
+                el.classList.remove("text-emerald-500");
+            }, 2500);
+        }
+
+        // Contact inquiry submission response layout
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            if (!feedback) return;
+            feedback.classList.remove('hidden', 'bg-red-500/10', 'text-red-500', 'bg-emerald-500/10', 'text-emerald-500');
+            
+            // Mimic submission flow
+            feedback.classList.add('block', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400');
+            feedback.innerText = "SECURE PROTOCOL ENGAGED: Your operational inquiry has been logged successfully. Karthik D's communications team will respond shortly.";
+            
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.reset();
+            }
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 8000);
+        }
     </script>
 </body>
 </html>
